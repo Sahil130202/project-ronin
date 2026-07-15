@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
+@theme {
+  --color-storm-blue: #0F172A;
+  --color-wet-charcoal: #334155;
+  --color-fog: #94A3B8;
+  --color-deep-moss: #14532D;
+  --color-stone: #D4D4D8;
+  --color-aged-wood: #451A03;
+  --color-amber: #D97706;
+  --color-sunlight: #FEF3C7;
+
+  --color-bg-glass-base: rgba(15, 23, 42, 0.6);
+  --color-text-primary: rgba(255, 255, 255, 0.95);
+  --color-text-secondary: rgba(255, 255, 255, 0.65);
+  --color-accent-primary: #F59E0B;
+  --color-border-glass: rgba(255, 255, 255, 0.12);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-storm-blue);
+  --foreground: var(--color-text-primary);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overscroll-behavior: none; /* Prevent bounce for GSAP scroll */
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background-color: var(--color-bg-glass-base);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-border-glass);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
