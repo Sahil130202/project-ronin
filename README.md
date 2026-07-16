@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PROJECT RONIN
 
-## Getting Started
+**Live Portfolio:** [https://project-ronin.pages.dev](https://project-ronin.pages.dev)
 
-First, run the development server:
+An interactive, cinematic portfolio built for an Applied AI & Systems Engineer. 
 
+Designed to be a high-conversion experience for recruiters and founders, Project Ronin abandons traditional scrolling in favor of a narrative journey through a 3D WebGL environment.
+
+## Tech Stack
+* **Framework:** Next.js 16 (App Router)
+* **3D Engine:** Three.js / React Three Fiber
+* **Styling:** Tailwind CSS v4
+* **Animation:** GSAP (ScrollTrigger)
+* **State Management:** Zustand
+* **Deployment:** Cloudflare Pages (Static HTML Export)
+
+## Architecture
+The application is built on a decoupled architecture:
+1. **The WebGL Layer:** A highly optimized procedural 3D environment running in the background.
+2. **The DOM Layer:** A glassmorphic HTML/React UI overlay that handles content and accessibility.
+3. **The Bridge:** GSAP ScrollTrigger reads the user's scroll position on the DOM layer and updates a global Zustand store. The WebGL camera reads this store in real-time, dynamically flying through the 3D environment to match the exact narrative beat of the HTML content.
+
+## Local Development
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
